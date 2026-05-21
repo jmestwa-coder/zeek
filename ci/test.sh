@@ -16,7 +16,7 @@ if [[ "${ZEEK_CI_RUNNER_OS}" == "macos" ]]; then
 fi
 
 if [[ -z "${ZEEK_CI}" ]]; then
-    # Set default values to use in place of env. variables set by Cirrus CI.
+    # Set default values to use in place of env. variables set by CI.
     ZEEK_CI_CPUS=1
     [[ $(which nproc) ]] && ZEEK_CI_CPUS=$(nproc)
     [[ -n "${1}" ]] && ZEEK_CI_CPUS=${1}
@@ -25,7 +25,6 @@ if [[ -z "${ZEEK_CI}" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
-. ${SCRIPT_DIR}/common.sh
 
 if [ -n "${ZEEK_TSAN_OPTIONS}" ]; then
     export TSAN_OPTIONS=${ZEEK_TSAN_OPTIONS}
