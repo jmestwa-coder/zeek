@@ -200,7 +200,8 @@ jobs:
       - restore_cache:
           name: Restore ccache directory
           keys:
-            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}
+            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-{{ .Revision }}
+            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-
       - setup_ccache:
@@ -215,7 +216,7 @@ jobs:
             CCACHE_MAXSIZE=${ZEEK_CI_CCACHE_PRUNE_SIZE} ccache -c
       - save_cache:
           name: Save ccache directory
-          key: ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}
+          key: ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-{{ .Revision }}
           paths:
             - ~/.ccache
       - when:
@@ -278,22 +279,24 @@ jobs:
       - restore_cache:
           name: Restore ccache directory
           keys:
-            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}
+            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-{{ .Revision }}
+            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-
       - setup_ccache:
-          path: C:\tmp\zeek-ccache
+          path: C:\ccache
       - restore_cache:
           name: Restore vcpkg cache
           keys:
-            - vcpkg-{{ .Branch }}
+            - vcpkg-{{ .Branch }}-{{ .Revision }}
+            - vcpkg-{{ .Branch }}-
             - vcpkg-
       - run:
           name: Configure
           command: ci\windows\configure.cmd
       - save_cache:
           name: Saving vcpkg build cache
-          key: vcpkg-{{ .Branch }}
+          key: vcpkg-{{ .Branch }}-{{ .Revision }}
           paths:
             - zeek\auxil\vcpkg\installed
             - zeek\auxil\vcpkg\packages
@@ -308,9 +311,9 @@ jobs:
             CCACHE_MAXSIZE=${ZEEK_CI_CCACHE_PRUNE_SIZE} ccache -c
       - save_cache:
           name: Save ccache directory
-          key: ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}
+          key: ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-{{ .Revision }}
           paths:
-            - C:\tmp\zeek-ccache
+            - C:\ccache
       - run:
           name: Test
           command: ci/windows/test.cmd
@@ -350,7 +353,8 @@ jobs:
       - restore_cache:
           name: Restore ccache directory
           keys:
-            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}
+            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-{{ .Revision }}
+            - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-
       - setup_ccache:
@@ -365,7 +369,7 @@ jobs:
             CCACHE_MAXSIZE=${ZEEK_CI_CCACHE_PRUNE_SIZE} ccache -c
       - save_cache:
           name: Save ccache directory
-          key: ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}
+          key: ccache-v1-{{ .Environment.CIRCLE_JOB }}-{{ arch }}-{{ .Branch }}-{{ .Revision }}
           paths:
             - ~/.ccache
       - run:
