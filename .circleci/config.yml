@@ -170,6 +170,11 @@ jobs:
       install_spicy_analyzers:
         type: boolean
         default: false
+      # The command run by this parameter requires the ZEEK_CI_COMPILER environment variable
+      # to be set via the extra_env parameter.
+      install_latest_compiler:
+        type: boolean
+        default: false
     environment:
       ZEEK_CI: 1
       ZEEK_CI_CONFIGURE_FLAGS: << parameters.configure_flags >>
@@ -206,6 +211,12 @@ jobs:
             - ccache-v1-{{ .Environment.CIRCLE_JOB }}-
       - setup_ccache:
           path: ~/.ccache
+      - when:
+          condition: << parameters.install_latest_compiler >>
+          steps:
+            - run:
+                name: Installing latest compiler version
+                command: ./ci/debian-unstable/prepare-weekly.sh
       - run:
           name: Build
           command: ci/build.sh
@@ -593,3 +604,24 @@ workflows:
             ZEEK_TSAN_OPTIONS=suppressions=${ZEEK_CI_WORKING_DIR}/ci/tsan_suppressions.txt
 
       - windows-build
+
+  weekly_compiler_builds:
+    when: pipeline.schedule.name == "weekly"
+    jobs:
+      - fetch-test-traces
+      - create-build-image:
+          name: build-image-debian-unstable
+
+      - linux_build:
+          name: latest-gcc-version
+          docker_image: zeek/zeek-ci:debian-unstable-20260515
+          install_latest_compiler: true
+          extra_env: |
+            ZEEK_CI_COMPILER=gcc
+
+      - linux_build:
+          name: latest-clang-version
+          docker_image: zeek/zeek-ci:debian-unstable-20260515
+          install_latest_compiler: true
+          extra_env: |
+            ZEEK_CI_COMPILER=clang
