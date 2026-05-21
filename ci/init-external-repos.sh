@@ -50,7 +50,7 @@ if [[ -n "${ZEEK_CI}" ]] && [[ ! -d zeek-testing-private ]]; then
     fi
 
     banner "Trying to clone zeek-testing-private git repo"
-    export GIT_SSH_COMMAND="ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" git clone git@github.com:zeek/zeek-testing-private
+    GIT_SSH_COMMAND="ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" git clone git@github.com:zeek/zeek-testing-private
 fi
 
 set -e
