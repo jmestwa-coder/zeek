@@ -39,11 +39,11 @@ commands:
       - run:
           name: Setup ccache
           command: |
-            mkdir -p << parameters.path >>
+            mkdir -p "<< parameters.path >>"
             ccache --set-config=max_size=<< parameters.max_size >>
             ccache --set-config=max_files=<< parameters.max_files >>
             ccache --set-config=compression=true
-            ccache --set-config=cache_dir=<< parameters.path >>
+            ccache --set-config=cache_dir="<< parameters.path >>"
             ccache --zero-stats
             ccache --show-stats
           shell: bash
@@ -256,10 +256,6 @@ jobs:
       ZEEK_CI_RUNNER_OS: windows
       ZEEK_CI_SKIP_EXTERNAL_BTESTS: 1
       ZEEK_CI_CCACHE_PRUNE_SIZE: 700M
-#      CCACHE_DIR: C:\ccache
-#      CCACHE_LOGFILE: C:\ccache.log
-#      CCACHE_DEBUG: "1"
-#      CCACHE_DEBUGLEVEL: "1"
     executor:
       name: win/server-2022
       size: large
