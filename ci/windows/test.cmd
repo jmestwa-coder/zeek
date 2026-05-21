@@ -16,3 +16,4 @@ if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
 :: Run btests via git bash.
 cd ..\testing\btest
 "C:\Program Files\Git\bin\bash.exe" ..\..\ci\windows\run-btests.sh
+exit /b %ERRORLEVEL%

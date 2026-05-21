@@ -295,6 +295,7 @@ jobs:
       - run:
           name: Configure
           command: ci\windows\configure.cmd
+          shell: cmd.exe
       - save_cache:
           name: Saving vcpkg build cache
           key: vcpkg-v2-{{ .Branch }}-{{ .Revision }}
@@ -305,6 +306,7 @@ jobs:
       - run:
           name: Build
           command: ci\windows\build.cmd
+          shell: cmd.exe
       - run:
           name: Show ccache statistics and prune
           command: |
@@ -318,6 +320,7 @@ jobs:
       - run:
           name: Test
           command: ci/windows/test.cmd
+          shell: cmd.exe
       - store_test_results:
           name: Store btest results
           path: btest-results

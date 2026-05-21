@@ -11,3 +11,4 @@ reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v LongPathsEnabled /
 reg query "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v LongPathsEnabled
 
 cmake.exe --build build -j 4
+exit /b %ERRORLEVEL%
