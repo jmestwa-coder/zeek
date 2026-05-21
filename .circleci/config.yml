@@ -289,19 +289,19 @@ jobs:
       - restore_cache:
           name: Restore vcpkg cache
           keys:
-            - vcpkg-{{ .Branch }}-{{ .Revision }}
-            - vcpkg-{{ .Branch }}-
-            - vcpkg-
+            - vcpkg-v2-{{ .Branch }}-{{ .Revision }}
+            - vcpkg-v2-{{ .Branch }}-
+            - vcpkg-v2-
       - run:
           name: Configure
           command: ci\windows\configure.cmd
       - save_cache:
           name: Saving vcpkg build cache
-          key: vcpkg-{{ .Branch }}-{{ .Revision }}
+          key: vcpkg-v2-{{ .Branch }}-{{ .Revision }}
           paths:
-            - zeek\auxil\vcpkg\installed
-            - zeek\auxil\vcpkg\packages
-            - zeek\auxil\vcpkg\downloads
+            - auxil\vcpkg\installed
+            - auxil\vcpkg\downloads
+            - C:\Users\circleci\AppData\Local\vcpkg\archives
       - run:
           name: Build
           command: ci\windows\build.cmd
