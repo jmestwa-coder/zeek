@@ -263,10 +263,7 @@ jobs:
       - run:
           name: Install Chocolatey dependencies
           command: |
-            choco install -y --no-progress sed
-            choco install -y --no-progress winflexbison3
-            choco install -y --no-progress ccache
-            choco install -y --no-progress ninja
+            choco install -y --no-progress sed winflexbison3 ccache ninja
       - run:
           name: Enable git symlinks
           command: git config --global core.symlinks true
